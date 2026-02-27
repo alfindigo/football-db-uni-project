@@ -1,0 +1,27 @@
+# -----------------
+# Node backend
+# -----------------
+backend/node_modules/
+
+# -----------------
+# Environment variables
+# -----------------
+.env
+
+# -----------------
+# SQLite database
+# -----------------
+*.db
+
+# -----------------
+# OS junk
+# -----------------
+.DS_Store
+Thumbs.db
+
+# -----------------
+# Build folders
+# -----------------
+.dist
+dist/
+build/

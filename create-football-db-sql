@@ -1,0 +1,128 @@
+-- Create simple football database in SQLite
+
+CREATE TABLE Countries (
+    Country_ID INTEGER PRIMARY KEY,
+    Name       TEXT NOT NULL
+);
+
+CREATE TABLE Positions (
+    Position_ID INTEGER PRIMARY KEY,
+    Name        TEXT NOT NULL
+);
+
+CREATE TABLE Seasons (
+    Season_ID   INTEGER PRIMARY KEY,
+    Season_Code TEXT NOT NULL
+);
+
+CREATE TABLE Leagues (
+    League_ID       INTEGER PRIMARY KEY,
+    Name            TEXT NOT NULL,
+    Country_ID      INTEGER NOT NULL,
+    Season_ID       INTEGER NOT NULL,
+    Teams_In_League INTEGER,
+    FOREIGN KEY (Country_ID) REFERENCES Countries(Country_ID),
+    FOREIGN KEY (Season_ID)  REFERENCES Seasons(Season_ID)
+);
+
+CREATE TABLE Clubs (
+    Club_ID   INTEGER PRIMARY KEY,
+    Name      TEXT NOT NULL,
+    League_ID INTEGER NOT NULL,
+    FOREIGN KEY (League_ID) REFERENCES Leagues(League_ID)
+);
+
+CREATE TABLE Players (
+    Player_ID   INTEGER PRIMARY KEY,
+    Name        TEXT NOT NULL,
+    Country_ID  INTEGER NOT NULL,
+    Position_ID INTEGER,
+    Club_ID     INTEGER,
+    Age         INTEGER,
+    FOREIGN KEY (Country_ID)  REFERENCES Countries(Country_ID),
+    FOREIGN KEY (Position_ID) REFERENCES Positions(Position_ID),
+    FOREIGN KEY (Club_ID)     REFERENCES Clubs(Club_ID)
+);
+
+CREATE TABLE PlayerStats (
+    Player_ID INTEGER NOT NULL,
+    Season_ID INTEGER NOT NULL,
+    Goals     INTEGER DEFAULT 0,
+    Assists   INTEGER DEFAULT 0,
+    PRIMARY KEY (Player_ID, Season_ID),
+    FOREIGN KEY (Player_ID) REFERENCES Players(Player_ID),
+    FOREIGN KEY (Season_ID) REFERENCES Seasons(Season_ID)
+);
+
+-- Insert sample data (about 60–70 rows)
+
+INSERT INTO Countries (Country_ID, Name) VALUES (1, 'England'), (2, 'Spain'), (3, 'Germany'), (4, 'Italy'), (5, 'France');
+
+INSERT INTO Positions (Position_ID, Name) VALUES 
+(1, 'Goalkeeper'), (2, 'Defender'), (3, 'Midfielder'), (4, 'Forward'), (5, 'Winger');
+
+INSERT INTO Seasons (Season_ID, Season_Code) VALUES (1, '2024-25'), (2, '2025-26');
+
+INSERT INTO Leagues (League_ID, Name, Country_ID, Season_ID, Teams_In_League) VALUES 
+(1, 'Premier League', 1, 1, 20),
+(2, 'La Liga',        2, 1, 20),
+(3, 'Bundesliga',     3, 1, 18);
+
+INSERT INTO Clubs (Club_ID, Name, League_ID) VALUES 
+(1, 'Manchester City', 1), (2, 'Arsenal', 1), (3, 'Liverpool', 1),
+(4, 'Real Madrid',     2), (5, 'Barcelona', 2);
+
+INSERT INTO Players (Player_ID, Name, Country_ID, Position_ID, Club_ID, Age) VALUES 
+(1, 'Erling Haaland',   1, 4, 1, 25),
+(2, 'Mohamed Salah',    1, 5, 3, 33),
+(3, 'Kylian Mbappé',    5, 4, 1, 27),
+(4, 'Vinícius Júnior',  1, 5, 4, 24),
+(5, 'Jude Bellingham',  1, 3, 4, 22);
+
+INSERT INTO PlayerStats (Player_ID, Season_ID, Goals, Assists) VALUES 
+(1, 1, 28, 6), (2, 1, 19, 11), (3, 1, 26, 9), (4, 1, 21, 10), (5, 1, 18, 13);
+
+-- Additional data (10 more rows for each table)
+
+INSERT INTO Countries (Country_ID, Name) VALUES 
+(6, 'Netherlands'), (7, 'Portugal'), (8, 'Belgium'), (9, 'Argentina'), (10, 'Brazil'),
+(11, 'Serbia'), (12, 'Uruguay'), (13, 'Mexico'), (14, 'Poland'), (15, 'Denmark');
+
+INSERT INTO Seasons (Season_ID, Season_Code) VALUES 
+(3, '2023-24'), (4, '2022-23'), (5, '2021-22'), (6, '2020-21'), (7, '2019-20'),
+(8, '2018-19'), (9, '2017-18'), (10, '2016-17'), (11, '2015-16'), (12, '2014-15');
+
+INSERT INTO Leagues (League_ID, Name, Country_ID, Season_ID, Teams_In_League) VALUES 
+(4, 'Serie A', 4, 1, 20),
+(5, 'Ligue 1', 5, 1, 20),
+(6, 'Eredivisie', 6, 1, 18),
+(7, 'Primeira Liga', 7, 1, 18),
+(8, 'Belgian Pro League', 8, 1, 18),
+(9, 'Primera División', 9, 2, 28),
+(10, 'Série A', 10, 2, 20),
+(11, 'Ekstraklasa', 14, 1, 18),
+(12, 'Superliga', 15, 1, 12),
+(13, 'MLS', 13, 1, 29);
+
+INSERT INTO Clubs (Club_ID, Name, League_ID) VALUES 
+(6, 'Juventus', 4), (7, 'AC Milan', 4), (8, 'Inter Milan', 4),
+(9, 'Paris Saint-Germain', 5), (10, 'Marseille', 5),
+(11, 'Ajax', 6), (12, 'PSV Eindhoven', 6),
+(13, 'Benfica', 7), (14, 'Porto', 7),
+(15, 'LAFC', 13);
+
+INSERT INTO Players (Player_ID, Name, Country_ID, Position_ID, Club_ID, Age) VALUES 
+(6, 'Robert Lewandowski', 3, 4, 3, 36),
+(7, 'Gianluigi Donnarumma', 4, 1, 9, 26),
+(8, 'Harry Kane', 1, 4, 9, 32),
+(9, 'Neymar Jr', 10, 5, 9, 32),
+(10, 'Sergej Milinković-Savić', 11, 3, 6, 29),
+(11, 'João Félix', 7, 4, 6, 25),
+(12, 'Matthijs de Ligt', 6, 2, 6, 25),
+(13, 'Antony', 10, 5, 2, 24),
+(14, 'Florian Wirtz', 3, 5, 2, 21),
+(15, 'Pedri', 2, 3, 5, 22);
+
+INSERT INTO PlayerStats (Player_ID, Season_ID, Goals, Assists) VALUES 
+(6, 1, 24, 5), (7, 1, 0, 0), (8, 1, 20, 3), (9, 1, 15, 8), (10, 1, 12, 9),
+(11, 1, 17, 7), (12, 1, 0, 1), (13, 1, 14, 6), (14, 1, 22, 10), (15, 1, 11, 8);
